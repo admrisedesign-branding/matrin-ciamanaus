@@ -147,6 +147,16 @@ section.light{background:var(--light);color:var(--lt-ink)}
 .rack-box dt{color:var(--mut)}
 .rack-box dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.rack-box dl{grid-template-columns:1fr}}
+/* configurador do rack */
+.rack-big input[type=range]{display:block;width:100%;margin:14px 0 0;accent-color:var(--red);height:28px;background:transparent;cursor:pointer}
+.rack-big div{padding:22px 18px 16px}
+.rack-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 24px 18px;font-size:13px;color:var(--mut)}
+.rack-foot button{background:none;border:0;color:var(--red-hot);font:600 13px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.rk-sum{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);padding:14px 16px;margin-bottom:16px;font-size:14px}
+.rk-sum b{display:block;font-size:16px;margin-bottom:2px}
+.rk-sum a{color:var(--red-hot);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+@media(max-width:640px){.rack-big{grid-template-columns:1fr}.rack-big div{border-right:0;border-bottom:1px solid var(--line)}.rack-big div:last-child{border-bottom:0}}
+
 .uses{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 28px;list-style:none}
 .uses li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mut)}
 
@@ -364,7 +374,7 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
       <p class="sub">Matrim e paleteira são o mesmo equipamento. Nosso técnico faz o diagnóstico no local e você recebe o orçamento por escrito, válido por 15 dias.</p>
       <div class="hero-cta">
         <a class="btn btn-red" href="#orcamento">Pedir orçamento gratuito</a>
-        <a class="btn btn-line" href="https://wa.me/5592991123249" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn btn-line" href="https://wa.me/5592991123249?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Matrim%26Cia%20e%20quero%20atendimento." target="_blank" rel="noopener">Falar no WhatsApp</a>
       </div>
       <p class="hero-meta">Mais de 10 anos atendendo a indústria e a logística de Manaus</p>
     </div>
@@ -446,23 +456,24 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
       <h2>Rack de roletes livres sob medida</h2>
       <p>Esteira transportadora que leva carga pesada do avião para o caminhão e do caminhão para o armazém. Projetada e fabricada pela nossa equipe, em aço carbono, no tamanho que a sua operação pede.</p>
     </div>
-    <div class="rack-box">
+    <div class="rack-box" id="rackCfg">
       <div class="rack-big">
-        <div><b>3 t</b><span>capacidade</span></div>
-        <div><b>2,94 m</b><span>comprimento</span></div>
-        <div><b>700 mm</b><span>largura</span></div>
+        <div><b id="vCap">3 t</b><span>capacidade</span><input type="range" id="rCap" min="1" max="10" step="0.5" value="3" aria-label="Capacidade em toneladas"></div>
+        <div><b id="vLen">2,94 m</b><span>comprimento</span><input type="range" id="rLen" min="1" max="6" step="0.01" value="2.94" aria-label="Comprimento em metros"></div>
+        <div><b id="vWid">700 mm</b><span>largura</span><input type="range" id="rWid" min="400" max="1200" step="10" value="700" aria-label="Largura em milímetros"></div>
       </div>
       <dl>
         <div><dt>Material</dt><dd>aço carbono SAE 1020</dd></div>
-        <div><dt>Chapa</dt><dd>3/16 pol.</dd></div>
-        <div><dt>Roletes livres</dt><dd>a cada 250 mm</dd></div>
+        <div><dt>Chapa</dt><dd id="vChapa">3/16 pol.</dd></div>
+        <div><dt>Roletes livres</dt><dd id="vRol">cerca de 12, a cada 250 mm</dd></div>
         <div><dt>Stoppers</dt><dd>2 (frente e atrás)</dd></div>
         <div><dt>Rampas de entrada</dt><dd>2 inclinadas</dd></div>
         <div><dt>Articuladores</dt><dd>2 laterais</dd></div>
       </dl>
+      <div class="rack-foot"><span>Arraste para a medida que você precisa. A especificação final é confirmada pela nossa equipe no orçamento.</span><button type="button" id="rReset">Voltar à medida de referência</button></div>
     </div>
     <ul class="uses" aria-label="Onde é utilizado"><li>Aeroporto</li><li>Porto</li><li>Centro de distribuição</li><li>Transportadora</li></ul>
-    <a class="btn btn-red" href="#orcamento">Pedir proposta do rack</a>
+    <a class="btn btn-red" href="#orcamento" id="rackCta">Pedir proposta com esta medida</a>
     <div class="gal" id="gal" aria-roledescription="carrossel" aria-label="Fotos do rack de roletes livres">
       <div class="gtrack" id="gtrack" tabindex="0"><figure class="gs"><img src="assets/rack-1.jpg" alt="Dois racks de roletes instalados dentro da carroceria de um caminhão" width="1600" height="900" ><figcaption>Rack instalado na carroceria do caminhão</figcaption></figure><figure class="gs"><img src="assets/rack-2.jpg" alt="Rack de roletes livres de aço, com rolos galvanizados, na oficina" width="1600" height="900" loading="lazy"><figcaption>Rack de roletes livres, fabricado sob medida</figcaption></figure><figure class="gs"><img src="assets/rack-3.jpg" alt="Racks de roletes empilhados, prontos para entrega" width="1600" height="900" loading="lazy"><figcaption>Racks prontos para entrega</figcaption></figure><figure class="gs"><img src="assets/rack-4.jpg" alt="Pilha de racks de roletes sobre um pallet" width="1600" height="900" loading="lazy"><figcaption>Racks empilhados e embalados no pallet</figcaption></figure><figure class="gs"><img src="assets/rack-5.jpg" alt="Suporte de aço com três rolamentos, usado na fixação do rack" width="1600" height="900" loading="lazy"><figcaption>Suporte de fixação com rolamentos</figcaption></figure><figure class="gs"><img src="assets/rack-6.jpg" alt="Rack de roletes livres com estrutura laranja e rolos de aço" width="1600" height="900" loading="lazy"><figcaption>Rack de roletes livres, estrutura em aço</figcaption></figure></div>
       <button type="button" class="gbtn gprev" aria-label="Foto anterior">‹</button>
@@ -533,7 +544,7 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
           </div>
         </div>
 
-        <div class="fs" data-step="1">
+        <div class="fs" data-step="1" data-mode="rep">
           <h3>O que está acontecendo?</h3>
           <p class="q">Pode marcar mais de um.</p>
           <div class="opts" data-group="prob" data-multi="1">
@@ -549,6 +560,33 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
             <button type="button" class="opt" aria-pressed="false" data-val="parou a operação (urgente)">Parou a operação</button>
             <button type="button" class="opt" aria-pressed="false" data-val="nesta semana">Nesta semana</button>
             <button type="button" class="opt" aria-pressed="false" data-val="sem pressa">Sem pressa</button>
+          </div>
+        </div>
+
+        <div class="fs" data-step="1" data-mode="rack">
+          <h3>Sobre o seu rack</h3>
+          <p class="q">A medida vem do que você escolheu acima.</p>
+          <div class="rk-sum"><b id="rkSum"></b><a href="#rack" id="rkAdj">Ajustar medida</a></div>
+          <p class="sub-q">Onde será usado?</p>
+          <div class="opts" data-group="uso">
+            <button type="button" class="opt" aria-pressed="false" data-val="Aeroporto">Aeroporto</button>
+            <button type="button" class="opt" aria-pressed="false" data-val="Porto">Porto</button>
+            <button type="button" class="opt" aria-pressed="false" data-val="Centro de distribuição">Centro de distribuição</button>
+            <button type="button" class="opt" aria-pressed="false" data-val="Transportadora">Transportadora</button>
+            <button type="button" class="opt" aria-pressed="false" data-val="Outro local">Outro local</button>
+          </div>
+          <p class="sub-q">Quantos racks?</p>
+          <div class="opts" data-group="qtd" style="grid-template-columns:repeat(4,1fr)">
+            <button type="button" class="opt sel" aria-pressed="true" data-val="1">1</button>
+            <button type="button" class="opt" aria-pressed="false" data-val="2">2</button>
+            <button type="button" class="opt" aria-pressed="false" data-val="3 a 5">3 a 5</button>
+            <button type="button" class="opt" aria-pressed="false" data-val="6 ou mais">6+</button>
+          </div>
+          <p class="sub-q">Para quando?</p>
+          <div class="opts" data-group="prazo" style="grid-template-columns:repeat(3,1fr);margin-bottom:0">
+            <button type="button" class="opt" aria-pressed="false" data-val="preciso logo">Preciso logo</button>
+            <button type="button" class="opt" aria-pressed="false" data-val="nos próximos meses">Próximos meses</button>
+            <button type="button" class="opt" aria-pressed="false" data-val="só estou pesquisando">Pesquisando</button>
           </div>
         </div>
 
@@ -576,8 +614,33 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
   <div class="wrap">Matrim&amp;Cia, antiga SERTI Serviços Técnicos Industriais · CNPJ 07.562.725/0001-12 · Manaus, AM</div>
 </footer>
 
-<a class="wpp" href="https://wa.me/5592991123249?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Matrim%26Cia." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.7A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.7c-2.03 0-4.02-.55-5.76-1.58l-.41-.25-3.96 1.01 1.06-3.86-.27-.43A10.7 10.7 0 0 1 5.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.67 0 1.57 1.15 3.1 1.31 3.31.16.21 2.25 3.44 5.46 4.82.76.33 1.36.52 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg></a>
+<a class="wpp" href="https://wa.me/5592991123249?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Matrim%26Cia%20e%20quero%20atendimento." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.7A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.7c-2.03 0-4.02-.55-5.76-1.58l-.41-.25-3.96 1.01 1.06-3.86-.27-.43A10.7 10.7 0 0 1 5.3 16c0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16 21.9 26.7 16 26.7zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.67 0 1.57 1.15 3.1 1.31 3.31.16.21 2.25 3.44 5.46 4.82.76.33 1.36.52 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg></a>
 
+<script>
+/* configurador do rack: os números mudam conforme a medida escolhida */
+(function(){
+  var REF={cap:3,len:2.94,wid:700};
+  var c=document.getElementById('rCap'),l=document.getElementById('rLen'),w=document.getElementById('rWid');
+  if(!c)return;
+  function f(n,d){return n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+  var R=window.RACK={
+    get cap(){return parseFloat(c.value);},get len(){return parseFloat(l.value);},get wid(){return parseInt(w.value,10);},
+    roletes:function(){return Math.max(2,Math.round(R.len*1000/250));},
+    text:function(){return f(R.cap,R.cap%1?1:0)+' t · '+f(R.len,2)+' m de comprimento · '+R.wid+' mm de largura';}
+  };
+  function upd(){
+    document.getElementById('vCap').textContent=f(R.cap,R.cap%1?1:0)+' t';
+    document.getElementById('vLen').textContent=f(R.len,2)+' m';
+    document.getElementById('vWid').textContent=R.wid+' mm';
+    document.getElementById('vRol').textContent='cerca de '+R.roletes()+', a cada 250 mm';
+    document.getElementById('vChapa').textContent=(R.cap<=3&&R.len<=3.2)?'3/16 pol.':'definida no projeto';
+    if(window.rackSum)window.rackSum();
+  }
+  [c,l,w].forEach(function(i){i.addEventListener('input',upd);});
+  document.getElementById('rReset').addEventListener('click',function(){c.value=REF.cap;l.value=REF.len;w.value=REF.wid;upd();});
+  upd();
+})();
+</script>
 <script>
 (function(){
   var nav=document.getElementById('nav');
@@ -588,15 +651,20 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
   var dots=[].slice.call(document.querySelectorAll('.step-dot'));
   var next=document.getElementById('next'), back=document.getElementById('back'), send=document.getElementById('send');
   var err=document.getElementById('err');
-  var cur=0, state={equip:'',urg:'',prob:[]};
+  var cur=0, state={equip:'',urg:'',prob:[],uso:'',qtd:'1',prazo:''};
+  var RK='Rack de roletes livres';
+  function isRack(){return state.equip===RK;}
 
   function ready(){
     if(cur===0) return !!state.equip;
-    if(cur===1) return !!state.urg;
+    if(cur===1) return isRack()?(!!state.uso&&!!state.prazo):!!state.urg;
     return true;
   }
   function render(){
-    panels.forEach(function(p,i){p.classList.toggle('on',i===cur);});
+    var mode=isRack()?'rack':'rep';
+    panels.forEach(function(p){var m=p.getAttribute('data-mode');p.classList.toggle('on',+p.getAttribute('data-step')===cur&&(!m||m===mode));});
+    document.getElementById('obs').placeholder=isRack()?'Tipo de carga, local de instalação, desenho que você já tenha...':'Marca, quantidade, quando começou...';
+    if(window.rackSum)window.rackSum();
     dots.forEach(function(d,i){d.classList.toggle('active',i<=cur);});
     back.hidden=cur===0;
     next.hidden=cur===2;
@@ -621,6 +689,14 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
   next.addEventListener('click',function(){if(ready()&&cur<2){cur++;render();}});
   back.addEventListener('click',function(){if(cur>0){cur--;render();}});
   document.getElementById('lead').addEventListener('submit',function(e){e.preventDefault();});
+  window.rackSum=function(){var el=document.getElementById('rkSum');if(el&&window.RACK)el.textContent=RACK.text()+' · cerca de '+RACK.roletes()+' roletes';};
+  function rackStart(){
+    var g=document.querySelector('.opts[data-group="equip"]');
+    var b=[].slice.call(g.querySelectorAll('.opt')).filter(function(x){return x.getAttribute('data-val')===RK;})[0];
+    if(b)b.click(); cur=1; render();
+    document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.getElementById('rackCta').addEventListener('click',function(e){e.preventDefault();rackStart();});
 
   send.addEventListener('click',function(e){
     var nome=document.getElementById('nome').value.trim();
@@ -630,10 +706,11 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
     if(tel.replace(/\D/g,'').length<10) return fail('Informe um WhatsApp com DDD.');
     var empresa=document.getElementById('empresa').value.trim();
     var obs=document.getElementById('obs').value.trim();
+    var rk=isRack();
     var lines=['Olá! Vim pelo site da Matrim&Cia e gostaria de um orçamento gratuito.','',
-      'Equipamento: '+state.equip,
-      'Problema: '+(state.prob.length?state.prob.join(', '):'não informado'),
-      'Urgência: '+state.urg];
+      'Equipamento: '+(rk?'Rack de roletes livres sob medida':state.equip)];
+    if(rk){lines.push('Medida: '+RACK.text(),'Roletes: cerca de '+RACK.roletes(),'Onde será usado: '+state.uso,'Quantidade: '+state.qtd,'Prazo: '+state.prazo);}
+    else{lines.push('Problema: '+(state.prob.length?state.prob.join(', '):'não informado'),'Urgência: '+state.urg);}
     if(obs) lines.push('Observações: '+obs);
     lines.push('','Nome: '+nome);
     if(empresa) lines.push('Empresa: '+empresa);
@@ -647,7 +724,7 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
         headers:{'Content-Type':'text/plain;charset=UTF-8'},
         body:JSON.stringify({slug:'matrin-cia-manaus',token:'01324994325147018f0c5e8fcf72717b4725beed6352',
           nome:nome,contato:tel,origem:'site',utm:utm,
-          extra:{equipamento:state.equip,problema:state.prob.length?state.prob.join(', '):'não informado',urgencia:state.urg,empresa:empresa,observacoes:obs},
+          extra:(rk?{equipamento:'Rack de roletes livres sob medida',medida:RACK.text(),capacidade_t:RACK.cap,comprimento_m:RACK.len,largura_mm:RACK.wid,uso:state.uso,quantidade:state.qtd,urgencia:state.prazo,empresa:empresa,observacoes:obs}:{equipamento:state.equip,problema:state.prob.length?state.prob.join(', '):'não informado',urgencia:state.urg,empresa:empresa,observacoes:obs}),
           consentimento:{contato:true,versao:'site-v1',texto:'Ao enviar, você autoriza a Matrim&Cia a entrar em contato pelo WhatsApp sobre este orçamento.'}})
       }).catch(function(){});
     }catch(_){}
