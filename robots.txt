@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.matrim-cia.com.br/sitemap.xml
