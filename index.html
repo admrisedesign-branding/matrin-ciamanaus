@@ -346,6 +346,8 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
 @media(prefers-reduced-motion:reduce){.gdots button.on::after{animation:none;transform:scaleX(1)}}
 </style>
 
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DH11W7RVPS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DH11W7RVPS');</script>
 </head>
 <body>
 <nav id="nav">
@@ -757,6 +759,7 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
           consentimento:{contato:true,versao:'site-v1',texto:'Ao enviar, você autoriza a Matrim&Cia a entrar em contato pelo WhatsApp sobre este orçamento.'}})
       }).catch(function(){});
     }catch(_){}
+    try{gtag('event','generate_lead',{equipamento:rk?'Rack de roletes':state.equip});}catch(_){}
     send.href='https://wa.me/5592991123249?text='+encodeURIComponent(lines.join('\n'));
   });
   window.miniStart=function(val){
@@ -872,4 +875,5 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
 })();
 </script>
 
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&!a.id){try{gtag('event','click_whatsapp',{local:a.classList.contains('wpp')?'flutuante':'botao'});}catch(_){}}});</script>
 </body></html>
