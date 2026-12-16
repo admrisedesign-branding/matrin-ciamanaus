@@ -592,7 +592,7 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
           <h3>Como falamos com você?</h3>
           <p class="q">Ao enviar, o WhatsApp abre com o seu pedido pronto.</p>
           <div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" placeholder="Nome e sobrenome"></div>
-          <div class="field"><label for="empresa">Empresa (opcional)</label><input id="empresa" name="empresa" autocomplete="organization"></div>
+          <div class="field"><label for="empresa">Nome da empresa</label><input id="empresa" name="empresa" autocomplete="organization" placeholder="Se o serviço for para uma empresa"></div>
           <div class="field"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(92) 9 0000-0000"></div>
           <div class="field" style="margin-bottom:0"><label for="obs">Quer acrescentar algo? (opcional)</label><textarea id="obs" name="obs" placeholder="Marca, quantidade, quando começou..."></textarea></div>
         </div>
@@ -896,6 +896,7 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
     <div class="err" id="zqe"></div>
     <div class="field"><label for="zqn">Nome</label><input id="zqn" type="text" autocomplete="name" placeholder="Seu nome"></div>
     <div class="field"><label for="zqt2">WhatsApp</label><input id="zqt2" type="tel" inputmode="tel" autocomplete="tel" placeholder="(92) 9 0000-0000"></div>
+    <div class="field"><label for="zqe2">Nome da empresa</label><input id="zqe2" type="text" autocomplete="organization" placeholder="Se o serviço for para uma empresa"></div>
     <button class="btn btn-red" id="zqgo" type="button">Continuar no WhatsApp</button>
     <button class="zq-x" id="zqfecha" type="button">Agora não</button>
   </div>
@@ -922,10 +923,10 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
       utm.referrer=document.referrer||'';utm.landing=location.href;
       fetch('https://capta.riseagencia.com/api/capta-ingest',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},
         body:JSON.stringify({slug:'matrin-cia-manaus',token:'01324994325147018f0c5e8fcf72717b4725beed6352',nome:nome,contato:tel,origem:'site',utm:utm,
-          extra:{botao_whatsapp:local},consentimento:{contato:true,versao:'site-v1',texto:'Ao continuar, você autoriza a Matrim&Cia a entrar em contato pelo WhatsApp.'}})}).catch(function(){});
+          extra:{botao_whatsapp:local,empresa:(document.getElementById('zqe2').value||'').trim()},consentimento:{contato:true,versao:'site-v1',texto:'Ao continuar, você autoriza a Matrim&Cia a entrar em contato pelo WhatsApp.'}})}).catch(function(){});
     }catch(_){}
     try{gtag('event','generate_lead',{equipamento:'botao_whatsapp'});}catch(_){}
-    var base=href.split('?')[0],txt='Olá! Vim pelo site da Matrim&Cia e quero atendimento.\n\nNome: '+nome;
+    var base=href.split('?')[0],emp=(document.getElementById('zqe2').value||'').trim(),txt='Olá! Vim pelo site da Matrim&Cia e quero atendimento.\n\nNome: '+nome+(emp?'\nEmpresa: '+emp:'');
     fecha(); window.open(base+'?text='+encodeURIComponent(txt),'_blank','noopener');
   });
 })();
