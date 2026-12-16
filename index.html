@@ -216,6 +216,17 @@ section.light{background:var(--light);color:var(--lt-ink)}
 .ig{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}.ig:hover{color:var(--red-hot)}
 footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--mut)}
 
+
+/* WhatsApp com cadastro: pede nome e WhatsApp antes de abrir a conversa */
+.zq{position:fixed;inset:0;z-index:300;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+.zq.on{display:flex}
+.zq-box{width:100%;max-width:460px;background:var(--bg2);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:zqup .25s ease}
+@keyframes zqup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.zq-box h3{font-size:20px;line-height:1.25;margin-bottom:6px}
+.zq-box p.zq-s{font-size:14px;opacity:.8;margin-bottom:16px}
+.zq-box .btn{width:100%}
+.zq-x{background:none;border:0;color:inherit;opacity:.7;font:600 14px Inter,sans-serif;margin-top:10px;width:100%;min-height:44px;cursor:pointer}
+@media(min-width:600px){.zq{align-items:center}.zq-box{border-radius:18px}}
 /* WhatsApp fixo */
 .wpp{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 
@@ -877,5 +888,47 @@ footer{padding:34px 0 calc(96px + env(safe-area-inset-bottom,0px));border-top:1p
 })();
 </script>
 
+
+<div class="zq" id="zq" role="dialog" aria-modal="true" aria-labelledby="zqt">
+  <div class="zq-box">
+    <h3 id="zqt">Como podemos te chamar?</h3>
+    <p class="zq-s">Deixe seu nome e WhatsApp e já abrimos a conversa com a nossa equipe.</p>
+    <div class="err" id="zqe"></div>
+    <div class="field"><label for="zqn">Nome</label><input id="zqn" type="text" autocomplete="name" placeholder="Seu nome"></div>
+    <div class="field"><label for="zqt2">WhatsApp</label><input id="zqt2" type="tel" inputmode="tel" autocomplete="tel" placeholder="(92) 9 0000-0000"></div>
+    <button class="btn btn-red" id="zqgo" type="button">Continuar no WhatsApp</button>
+    <button class="zq-x" id="zqfecha" type="button">Agora não</button>
+  </div>
+</div>
+<script>
+/* botões de WhatsApp do site: cadastram o lead no Capta e só então abrem a conversa */
+(function(){
+  var box=document.getElementById('zq'),n=document.getElementById('zqn'),t=document.getElementById('zqt2'),er=document.getElementById('zqe'),go=document.getElementById('zqgo'),href='',local='botao';
+  function fecha(){box.classList.remove('on');}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me"]'); if(!a||a.id==='send')return;
+    e.preventDefault(); href=a.getAttribute('href'); local=a.classList.contains('wpp')?'flutuante':'botao';
+    er.style.display='none'; box.classList.add('on'); setTimeout(function(){n.focus();},120);
+  });
+  document.getElementById('zqfecha').addEventListener('click',fecha);
+  box.addEventListener('click',function(e){if(e.target===box)fecha();});
+  go.addEventListener('click',function(){
+    var nome=n.value.trim(),tel=t.value.trim();
+    if(nome.length<2){er.textContent='Informe seu nome.';er.style.display='block';return;}
+    if(tel.replace(/\D/g,'').length<10){er.textContent='Informe um WhatsApp com DDD.';er.style.display='block';return;}
+    try{
+      var q=new URLSearchParams(location.search),utm={};
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(q.get(k))utm[k]=q.get(k);});
+      utm.referrer=document.referrer||'';utm.landing=location.href;
+      fetch('https://capta.riseagencia.com/api/capta-ingest',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},
+        body:JSON.stringify({slug:'matrin-cia-manaus',token:'01324994325147018f0c5e8fcf72717b4725beed6352',nome:nome,contato:tel,origem:'site',utm:utm,
+          extra:{botao_whatsapp:local},consentimento:{contato:true,versao:'site-v1',texto:'Ao continuar, você autoriza a Matrim&Cia a entrar em contato pelo WhatsApp.'}})}).catch(function(){});
+    }catch(_){}
+    try{gtag('event','generate_lead',{equipamento:'botao_whatsapp'});}catch(_){}
+    var base=href.split('?')[0],txt='Olá! Vim pelo site da Matrim&Cia e quero atendimento.\n\nNome: '+nome;
+    fecha(); window.open(base+'?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
+})();
+</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&!a.id){try{gtag('event','click_whatsapp',{local:a.classList.contains('wpp')?'flutuante':'botao'});}catch(_){}}});</script>
 </body></html>
